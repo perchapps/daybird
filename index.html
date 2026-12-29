@@ -11,14 +11,13 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 500 17px/1.5
 .scene img { width: 100%; height: 560px; object-fit: cover; object-position: top; display: block }
 main { max-width: 640px; margin: auto; padding: 22px 18px 56px }
 .top { text-align: center; position: relative; height: 352px }
-.name { font-size: 19px; letter-spacing: 2px; margin: 10px 0 0 }
+.name { font-size: 19px; letter-spacing: 2px; margin: 0; padding-top: 8px; text-align: left }
 .sticker { font-weight: 900; color: var(--ink); -webkit-text-stroke: 8px #fff; paint-order: stroke fill; stroke-linejoin: round }
 .bird { position: absolute; left: 50%; bottom: -20px; margin-left: -120px; transform-origin: 50% 89%; animation: breathe 2.6s ease-in-out infinite alternate }
 .shadow { position: absolute; left: 50%; bottom: 0; width: 150px; height: 18px; margin-left: -75px; border-radius: 50%; background: #1a214533; filter: blur(4px) }
 @keyframes breathe { to { transform: scale(1.012, .982) } }
-.pick { position: absolute; right: 0; top: 0; display: flex; background: #ffffffd9; border-radius: 99px; padding: 4px }
-.pick button { font: inherit; font-size: 14px; font-weight: 800; border: 0; background: none; color: var(--ink); min-width: 44px; height: 36px; border-radius: 99px; cursor: pointer }
-.pick button[aria-pressed=true] { background: var(--navy); color: #fff }
+.pick { position: absolute; right: 0; top: 0 } .pick::after { content: ""; position: absolute; right: 17px; top: 14px; width: 7px; height: 7px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none }
+.pick select { font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); background: #ffffffe0; border: 0; border-radius: 99px; height: 44px; padding: 0 36px 0 16px; appearance: none; -webkit-appearance: none; cursor: pointer }
 .hello { text-align: center; padding: 14px 0 12px } .hello h1 { font-size: 42px; line-height: 1.1; margin: 0 0 8px } .hello p { margin: 0 auto; max-width: 420px }
 h2 { font-size: 21px; font-weight: 800; line-height: 1.25; margin: 0 } .over { margin: 34px 6px 14px; font-size: 26px; font-weight: 900 }
 .card { background: #fff; border-radius: 26px; padding: 20px; margin: 14px 0; box-shadow: 0 5px 24px #1a21451a }
@@ -32,13 +31,13 @@ details p { margin: 0; padding: 0 20px 20px; color: var(--soft) }
 .talk { display: grid; grid-template-columns: 150px 1fr; padding: 0; overflow: hidden } .talk .art { display: grid; place-items: center; background: radial-gradient(circle, #d5ecb4, #72d1b0) } .talk .text { padding: 20px } .talk ol { margin: 8px 0 0; padding-left: 20px; color: var(--soft) }
 .policy { scroll-margin-top: 10px } .policy > p { margin: 14px 6px } .policy ul { list-style: none; padding: 4px 20px } .policy li { padding: 16px 0; color: var(--soft) } .policy li + li { border-top: 2px dashed #1a214518 } .policy strong { color: var(--ink) }
 a { color: var(--navy); font-weight: 700; overflow-wrap: anywhere } .date { color: var(--soft); font-size: 15px }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 26px }
+a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 26px }
 @media (max-width: 460px) { .talk { grid-template-columns: 1fr } .hello h1 { font-size: 36px } }
 @media (prefers-reduced-motion: reduce) { .bird { animation: none } html { scroll-behavior: auto } }
 </style></head><body>
 <picture class="scene"><source media="(max-width: 600px)" srcset="scene-small.jpg"><img src="scene.jpg" alt=""></picture>
 <main>
-<div class="top"><p class="name sticker">DAYBIRD</p><div class="pick" hidden><button data-pick="en" lang="en" aria-label="English">EN</button><button data-pick="de" lang="de" aria-label="Deutsch">DE</button></div><div class="shadow"></div><img class="bird" src="bird.png" width="240" height="240" alt=""></div>
+<div class="top"><p class="name sticker">DAYBIRD</p><div class="pick" hidden><select aria-label="Language"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt-BR" lang="pt-BR">Português</option></select></div><div class="shadow"></div><img class="bird" src="bird.png" width="240" height="240" alt=""></div>
 <div class="lang" lang="en" data-lang="en">
 <div class="hello"><h1 class="sticker">How can I help?</h1><p>Quick answers first. If they don't help, write to us.</p></div>
 <section id="help" class="card write"><img src="bird-packed.png" width="112" height="112" alt="">
@@ -101,19 +100,146 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 <p>Fragen: <a href="mailto:perchapps.support@gmail.com?subject=Daybird">perchapps.support@gmail.com</a></p>
 <p class="date">Stand: 2026-12-29</p></section>
 </div>
+<div class="lang" lang="es" data-lang="es">
+<div class="hello"><h1 class="sticker">¿En qué puedo ayudar?</h1><p>Primero, respuestas rápidas. Si no te sirven, escríbenos.</p></div>
+<section id="ayuda" class="card write"><img src="bird-packed.png" width="112" height="112" alt="">
+<div><h2>Escríbenos</h2><p>No envíes números de pasaporte ni documentos.</p></div>
+<a class="pop" href="mailto:perchapps.support@gmail.com?subject=Daybird">Enviar un correo</a><p class="address">perchapps.support@gmail.com</p></section>
+<h2 class="over">Bueno saberlo</h2>
+<details class="card"><summary>¿Es segura la respuesta sobre el visado?</summary><p>Las reglas de entrada se basan en artículos de Wikipedia y pueden ser erróneas o estar desactualizadas. Compruébalas siempre con la embajada o en el sitio oficial antes de reservar.</p></details>
+<details class="card"><summary>¿Por qué Daybird no lee mi reserva?</summary><p>Los códigos de barras de las tarjetas de embarque funcionan en cualquier iPhone con Daybird. Otros documentos necesitan Apple Intelligence activado. Siempre puedes añadir un viaje a mano.</p></details>
+<details class="card"><summary>¿Cómo cancelo Daybird Pro?</summary><p>Abre Ajustes en tu iPhone, toca tu nombre, luego Suscripciones, y elige Daybird. La compra única no se renueva, así que no hay nada que cancelar.</p></details>
+<details class="card"><summary>He pagado, pero Pro sigue bloqueado.</summary><p>Abre la pantalla de Daybird Pro y toca «Restaurar compras». Usa la misma cuenta de Apple con la que pagaste.</p></details>
+<section class="card talk"><div class="art"><img src="parrot.png" width="128" height="128" alt=""></div><div class="text"><h2>Habla con la gente</h2><ol><li>Carga el idioma antes de salir, mientras tengas internet.</li>
+<li>Toca una frase para oírla o inicia la traducción en directo.</li>
+<li>Toca una frase anterior para volver a oírla.</li></ol></div></section>
+<section id="privacidad" class="policy"><h2 class="over">Tu privacidad</h2>
+<p>La app no recopila datos. No tiene cuenta, anuncios, analíticas ni servidor.</p>
+<ul class="card">
+<li><strong>País del pasaporte, fecha de caducidad y visados</strong> se guardan en tu iPhone. Para mostrar las reglas de entrada, Daybird descarga la lista del país de tu pasaporte de un sitio web público alojado en GitHub, que ve tu dirección IP y qué lista se pidió. Tus viajes y visados no se envían. Si no eliges ningún pasaporte, no se descarga nada.</li>
+<li><strong>Acompañantes</strong>: el nombre que escribes, el país de su pasaporte y la fecha de caducidad se guardan en tu iPhone. La lista de su país se descarga del mismo modo. Los nombres nunca se envían.</li>
+<li><strong>Viajes</strong>: se guardan en tu iPhone. Si haces copias de seguridad del iPhone, la copia de Apple puede incluirlos.</li>
+<li><strong>Imágenes, PDF y textos</strong> que escaneas o compartes se leen en tu iPhone. Daybird conserva el viaje, no el documento. Un documento compartido se borra en cuanto añades o descartas su viaje.</li>
+<li><strong>Micrófono.</strong> Mientras escuchas o respondes, tu iPhone convierte la voz en texto y la traduce. El sonido no se guarda ni sale del iPhone. La conversación permanece en memoria hasta que la borras o cierras la app, y solo sale del iPhone si la compartes. Los archivos de voz y traducción vienen de Apple. Pide permiso antes de traducir lo que dice otra persona: en algunos países es obligatorio.</li>
+<li><strong>Tarjetas que compartes</strong>: muestran el país de tu pasaporte, el destino y meses, nunca una fecha completa ni un nombre. Solo salen del iPhone si las compartes. Si guardas una, Daybird puede añadirla a tus fotos, pero no ve las demás.</li>
+<li><strong>Enlaces.</strong> «Buscar vuelos» abre Google Flights con el nombre del país. No se envía nada antes de que toques.</li>
+<li><strong>Calendario</strong>: el acceso es opcional. Daybird lee los eventos en tu iPhone para encontrar viajes y no cambia nada en tu calendario.</li>
+<li><strong>Compras</strong>: las gestiona Apple. Daybird solo sabe si tienes Daybird Pro.</li>
+<li><strong>Correo.</strong> Si nos escribes, recibimos tu dirección y tu mensaje por correo y los usamos solo para responderte. El buzón lo gestiona Google (Gmail). Puedes pedirnos en cualquier momento que borremos tus mensajes.</li>
+</ul>
+<p>Elimina la app para borrar sus datos.</p>
+<p>Preguntas: <a href="mailto:perchapps.support@gmail.com?subject=Daybird">perchapps.support@gmail.com</a></p>
+<p class="date">Última actualización: 2026-12-29</p></section>
+</div>
+<div class="lang" lang="fr" data-lang="fr">
+<div class="hello"><h1 class="sticker">Comment t’aider ?</h1><p>D’abord, des réponses rapides. Si ça ne suffit pas, écris-nous.</p></div>
+<section id="aide" class="card write"><img src="bird-packed.png" width="112" height="112" alt="">
+<div><h2>Écris-nous</h2><p>Sans numéro de passeport ni document, s’il te plaît.</p></div>
+<a class="pop" href="mailto:perchapps.support@gmail.com?subject=Daybird">Envoyer un e-mail</a><p class="address">perchapps.support@gmail.com</p></section>
+<h2 class="over">Bon à savoir</h2>
+<details class="card"><summary>La réponse sur le visa est-elle sûre ?</summary><p>Les règles d’entrée viennent d’articles de Wikipédia et peuvent être fausses ou dépassées. Vérifie toujours auprès de l’ambassade ou sur le site officiel avant de réserver.</p></details>
+<details class="card"><summary>Pourquoi Daybird ne lit pas ma réservation ?</summary><p>Les codes-barres des cartes d’embarquement marchent sur tout iPhone avec Daybird. Les autres documents demandent Apple Intelligence activé. Tu peux toujours ajouter un voyage à la main.</p></details>
+<details class="card"><summary>Comment résilier Daybird Pro ?</summary><p>Ouvre Réglages sur ton iPhone, touche ton nom, puis Abonnements, et choisis Daybird. L’achat unique ne se renouvelle pas : il n’y a rien à résilier.</p></details>
+<details class="card"><summary>J’ai payé, mais Pro reste bloqué.</summary><p>Ouvre l’écran Daybird Pro et touche « Restaurer les achats ». Utilise le compte Apple avec lequel tu as payé.</p></details>
+<section class="card talk"><div class="art"><img src="parrot.png" width="128" height="128" alt=""></div><div class="text"><h2>Parle avec les gens</h2><ol><li>Charge la langue avant de partir, tant que tu as internet.</li>
+<li>Touche une phrase pour l’entendre ou lance la traduction en direct.</li>
+<li>Touche une phrase précédente pour la réentendre.</li></ol></div></section>
+<section id="confidentialite" class="policy"><h2 class="over">Ta vie privée</h2>
+<p>L’app ne collecte aucune donnée. Elle n’a ni compte, ni publicité, ni analyse, ni serveur.</p>
+<ul class="card">
+<li><strong>Pays du passeport, date d’expiration et visas</strong> sont enregistrés sur ton iPhone. Pour afficher les règles d’entrée, Daybird télécharge la liste du pays de ton passeport depuis un site public hébergé par GitHub, qui voit ton adresse IP et la liste demandée. Tes voyages et visas ne sont pas envoyés. Si tu ne choisis pas de passeport, rien n’est téléchargé.</li>
+<li><strong>Personnes qui t’accompagnent</strong> : le nom que tu saisis, le pays de leur passeport et sa date d’expiration sont enregistrés sur ton iPhone. La liste de leur pays est téléchargée de la même façon. Les noms ne sont jamais envoyés.</li>
+<li><strong>Voyages</strong> : ils sont enregistrés sur ton iPhone. Si tu sauvegardes ton iPhone, la sauvegarde d’Apple peut les contenir.</li>
+<li><strong>Images, PDF et textes</strong> que tu scannes ou partages sont lus sur ton iPhone. Daybird garde le voyage, pas le document. Un document partagé est supprimé dès que tu ajoutes ou ignores son voyage.</li>
+<li><strong>Micro.</strong> Pendant que tu écoutes ou réponds, ton iPhone transforme la voix en texte et la traduit. Le son n’est pas conservé et ne quitte pas l’iPhone. La conversation reste en mémoire jusqu’à ce que tu l’effaces ou fermes l’app, et ne quitte l’iPhone que si tu la partages. Les fichiers de voix et de traduction viennent d’Apple. Demande aux gens avant de traduire ce qu’ils disent : certains pays exigent leur accord.</li>
+<li><strong>Cartes que tu partages</strong> : elles montrent le pays de ton passeport, la destination et des mois, jamais une date complète ni un nom. Elles ne quittent l’iPhone que si tu les partages. Si tu en enregistres une, Daybird peut l’ajouter à tes photos mais ne voit pas les autres.</li>
+<li><strong>Liens.</strong> « Chercher des vols » ouvre Google Flights avec le nom du pays. Rien n’est envoyé avant que tu touches le bouton.</li>
+<li><strong>Calendrier</strong> : l’accès est facultatif. Daybird lit les événements sur ton iPhone pour trouver des voyages et ne change rien dans ton calendrier.</li>
+<li><strong>Achats</strong> : ils sont gérés par Apple. Daybird sait seulement si tu possèdes Daybird Pro.</li>
+<li><strong>E-mail.</strong> Si tu nous écris, nous recevons ton adresse et ton message par e-mail et ne les utilisons que pour te répondre. La boîte est gérée par Google (Gmail). Tu peux nous demander à tout moment de supprimer tes messages.</li>
+</ul>
+<p>Supprime l’app pour supprimer ses données.</p>
+<p>Questions : <a href="mailto:perchapps.support@gmail.com?subject=Daybird">perchapps.support@gmail.com</a></p>
+<p class="date">Mise à jour : 2026-12-29</p></section>
+</div>
+<div class="lang" lang="it" data-lang="it">
+<div class="hello"><h1 class="sticker">Come posso aiutarti?</h1><p>Prima le risposte rapide. Se non bastano, scrivici.</p></div>
+<section id="aiuto" class="card write"><img src="bird-packed.png" width="112" height="112" alt="">
+<div><h2>Scrivici</h2><p>Non inviare numeri di passaporto o documenti.</p></div>
+<a class="pop" href="mailto:perchapps.support@gmail.com?subject=Daybird">Invia un’email</a><p class="address">perchapps.support@gmail.com</p></section>
+<h2 class="over">Buono a sapersi</h2>
+<details class="card"><summary>Quanto è sicura la risposta sul visto?</summary><p>Le regole d’ingresso si basano su articoli di Wikipedia e possono essere sbagliate o superate. Controlla sempre con l’ambasciata o sul sito ufficiale prima di prenotare.</p></details>
+<details class="card"><summary>Perché Daybird non legge la mia prenotazione?</summary><p>I codici a barre delle carte d’imbarco funzionano su ogni iPhone con Daybird. Gli altri documenti richiedono Apple Intelligence attiva. Puoi sempre aggiungere un viaggio a mano.</p></details>
+<details class="card"><summary>Come disdico Daybird Pro?</summary><p>Apri Impostazioni sull’iPhone, tocca il tuo nome, poi Abbonamenti, e scegli Daybird. L’acquisto unico non si rinnova, quindi non c’è nulla da disdire.</p></details>
+<details class="card"><summary>Ho pagato, ma Pro è ancora bloccato.</summary><p>Apri la schermata di Daybird Pro e tocca «Ripristina acquisti». Usa lo stesso account Apple con cui hai pagato.</p></details>
+<section class="card talk"><div class="art"><img src="parrot.png" width="128" height="128" alt=""></div><div class="text"><h2>Parla con la gente</h2><ol><li>Carica la lingua prima di partire, finché hai internet.</li>
+<li>Tocca una frase per ascoltarla o avvia la traduzione dal vivo.</li>
+<li>Tocca una frase precedente per riascoltarla.</li></ol></div></section>
+<section id="riservatezza" class="policy"><h2 class="over">La tua privacy</h2>
+<p>L’app non raccoglie dati. Non ha account, pubblicità, analisi né server.</p>
+<ul class="card">
+<li><strong>Paese del passaporto, data di scadenza e visti</strong> vengono salvati sul tuo iPhone. Per mostrare le regole d’ingresso, Daybird scarica l’elenco del Paese del tuo passaporto da un sito pubblico ospitato da GitHub, che vede il tuo indirizzo IP e quale elenco è stato richiesto. I tuoi viaggi e visti non vengono inviati. Se non scegli un passaporto, non viene scaricato nulla.</li>
+<li><strong>Chi viaggia con te</strong>: il nome che scrivi, il Paese del passaporto e la scadenza vengono salvati sul tuo iPhone. L’elenco del loro Paese viene scaricato allo stesso modo. I nomi non vengono mai inviati.</li>
+<li><strong>Viaggi</strong>: vengono salvati sul tuo iPhone. Se fai il backup dell’iPhone, il backup di Apple può includerli.</li>
+<li><strong>Immagini, PDF e testi</strong> che scansioni o condividi vengono letti sul tuo iPhone. Daybird conserva il viaggio, non il documento. Un documento condiviso viene eliminato appena aggiungi o scarti il suo viaggio.</li>
+<li><strong>Microfono.</strong> Mentre ascolti o rispondi, l’iPhone trasforma la voce in testo e la traduce. L’audio non viene salvato e non lascia l’iPhone. La conversazione resta in memoria finché non la cancelli o chiudi l’app, e lascia l’iPhone solo se la condividi. I file di voce e traduzione vengono da Apple. Chiedi alle persone prima di tradurre ciò che dicono: in alcuni Paesi serve il loro consenso.</li>
+<li><strong>Schede che condividi</strong>: mostrano il Paese del passaporto, la destinazione e i mesi, mai una data completa o un nome. Lasciano l’iPhone solo se le condividi. Se ne salvi una, Daybird può aggiungerla alle foto ma non vede le altre.</li>
+<li><strong>Link.</strong> «Cerca voli» apre Google Flights con il nome del Paese. Nulla viene inviato prima del tuo tocco.</li>
+<li><strong>Calendario</strong>: l’accesso è facoltativo. Daybird legge gli eventi sul tuo iPhone per trovare i viaggi e non cambia nulla nel calendario.</li>
+<li><strong>Acquisti</strong>: li gestisce Apple. Daybird sa solo se possiedi Daybird Pro.</li>
+<li><strong>Email.</strong> Se ci scrivi, riceviamo il tuo indirizzo e il messaggio via email e li usiamo solo per risponderti. La casella è gestita da Google (Gmail). Puoi chiederci in qualsiasi momento di eliminare i tuoi messaggi.</li>
+</ul>
+<p>Elimina l’app per eliminare i suoi dati.</p>
+<p>Domande: <a href="mailto:perchapps.support@gmail.com?subject=Daybird">perchapps.support@gmail.com</a></p>
+<p class="date">Ultimo aggiornamento: 2026-12-29</p></section>
+</div>
+<div class="lang" lang="pt-BR" data-lang="pt-BR">
+<div class="hello"><h1 class="sticker">Como posso ajudar?</h1><p>Primeiro, respostas rápidas. Se não bastar, fale conosco.</p></div>
+<section id="ajuda" class="card write"><img src="bird-packed.png" width="112" height="112" alt="">
+<div><h2>Fale conosco</h2><p>Não envie números de passaporte nem documentos.</p></div>
+<a class="pop" href="mailto:perchapps.support@gmail.com?subject=Daybird">Enviar um e-mail</a><p class="address">perchapps.support@gmail.com</p></section>
+<h2 class="over">Bom saber</h2>
+<details class="card"><summary>A resposta sobre o visto é confiável?</summary><p>As regras de entrada se baseiam em artigos da Wikipédia e podem estar erradas ou desatualizadas. Confirme sempre com a embaixada ou no site oficial antes de reservar.</p></details>
+<details class="card"><summary>Por que o Daybird não lê minha reserva?</summary><p>Os códigos de barras dos cartões de embarque funcionam em qualquer iPhone com o Daybird. Outros documentos precisam da Apple Intelligence ativada. Você sempre pode adicionar uma viagem à mão.</p></details>
+<details class="card"><summary>Como cancelo o Daybird Pro?</summary><p>Abra os Ajustes no iPhone, toque no seu nome, depois em Assinaturas, e escolha Daybird. A compra única não renova, então não há nada para cancelar.</p></details>
+<details class="card"><summary>Paguei, mas o Pro continua bloqueado.</summary><p>Abra a tela do Daybird Pro e toque em “Restaurar compras”. Use a mesma Conta Apple com que você pagou.</p></details>
+<section class="card talk"><div class="art"><img src="parrot.png" width="128" height="128" alt=""></div><div class="text"><h2>Fale com as pessoas</h2><ol><li>Carregue o idioma antes de viajar, enquanto tiver internet.</li>
+<li>Toque em uma frase para ouvir ou inicie a tradução ao vivo.</li>
+<li>Toque em uma frase anterior para ouvir de novo.</li></ol></div></section>
+<section id="privacidade" class="policy"><h2 class="over">Sua privacidade</h2>
+<p>O app não coleta dados. Não tem conta, anúncios, análises nem servidor.</p>
+<ul class="card">
+<li><strong>País do passaporte, data de validade e vistos</strong> ficam salvos no seu iPhone. Para mostrar as regras de entrada, o Daybird baixa a lista do país do seu passaporte de um site público hospedado no GitHub, que vê seu endereço IP e qual lista foi pedida. Suas viagens e vistos não são enviados. Se você não escolher um passaporte, nada é baixado.</li>
+<li><strong>Quem vai com você</strong>: o nome que você digita, o país do passaporte e a validade ficam salvos no seu iPhone. A lista do país dessa pessoa é baixada da mesma forma. Nomes nunca são enviados.</li>
+<li><strong>Viagens</strong>: ficam salvas no seu iPhone. Se você faz backup do iPhone, o backup da Apple pode incluí-las.</li>
+<li><strong>Imagens, PDFs e textos</strong> que você escaneia ou compartilha são lidos no seu iPhone. O Daybird guarda a viagem, não o documento. Um documento compartilhado é apagado assim que você adiciona ou descarta a viagem.</li>
+<li><strong>Microfone.</strong> Enquanto você ouve ou responde, o iPhone transforma a fala em texto e traduz. O som não é salvo e não sai do iPhone. A conversa fica na memória até você limpar ou fechar o app, e só sai do iPhone se você compartilhar. Os arquivos de fala e tradução vêm da Apple. Peça permissão antes de traduzir o que as pessoas dizem: em alguns países isso é obrigatório.</li>
+<li><strong>Cartões que você compartilha</strong>: mostram o país do seu passaporte, o destino e meses, nunca uma data completa ou um nome. Só saem do iPhone se você compartilhar. Se você salvar um, o Daybird pode adicioná-lo às suas fotos, mas não vê as outras.</li>
+<li><strong>Links.</strong> “Buscar voos” abre o Google Flights com o nome do país. Nada é enviado antes do seu toque.</li>
+<li><strong>Calendário</strong>: o acesso é opcional. O Daybird lê os eventos no seu iPhone para encontrar viagens e não muda nada no seu calendário.</li>
+<li><strong>Compras</strong>: são feitas pela Apple. O Daybird só sabe se você tem o Daybird Pro.</li>
+<li><strong>E-mail.</strong> Se você nos escrever, recebemos seu endereço e sua mensagem por e-mail e usamos só para responder. A caixa de correio é do Google (Gmail). Você pode pedir a qualquer momento que apaguemos suas mensagens.</li>
+</ul>
+<p>Apague o app para apagar os dados dele.</p>
+<p>Dúvidas: <a href="mailto:perchapps.support@gmail.com?subject=Daybird">perchapps.support@gmail.com</a></p>
+<p class="date">Última atualização: 2026-12-29</p></section>
+</div>
 </main>
 <script>
-// Without JavaScript both languages are shown, one below the other.
-const same = { privacy: "datenschutz", help: "hilfe" }, back = { datenschutz: "privacy", hilfe: "help" }
-function show(l) {
-  document.documentElement.lang = l
-  for (const e of document.querySelectorAll("[data-lang]")) e.hidden = e.dataset.lang !== l
-  for (const b of document.querySelectorAll("[data-pick]")) b.setAttribute("aria-pressed", b.dataset.pick === l)
+// Without JavaScript every language is shown, one below the other.
+const parts = [...document.querySelectorAll("[data-lang]")], pick = document.querySelector(".pick select")
+const ids = p => [p.querySelector(".write").id, p.querySelector(".policy").id]
+function show(code) {
+  document.documentElement.lang = pick.value = code
+  for (const p of parts) p.hidden = p.dataset.lang !== code
 }
-function jump(l) { const h = location.hash.slice(1), id = (l === "de" ? same : back)[h] || h; if (id) document.getElementById(id)?.scrollIntoView() }
-const start = back[location.hash.slice(1)] ? "de" : (navigator.language || "").startsWith("de") ? "de" : "en"
+// A link to #privacy opens the reader's own language; a link to another language's section opens that one.
+const id = location.hash.slice(1), linked = parts.find(p => ids(p).includes(id))
+const match = (navigator.languages || []).map(l => parts.find(p => p.dataset.lang.slice(0, 2) === l.slice(0, 2))).find(Boolean) || parts[0]
+const first = linked && linked !== parts[0] ? linked : match
 document.querySelector(".pick").hidden = false
-for (const b of document.querySelectorAll("[data-pick]")) b.onclick = () => show(b.dataset.pick)
-show(start); addEventListener("load", () => jump(start))
+pick.onchange = () => show(pick.value)
+show(first.dataset.lang)
+if (linked) addEventListener("load", () => document.getElementById(ids(first)[ids(linked).indexOf(id)]).scrollIntoView())
 </script>
 </body></html>
